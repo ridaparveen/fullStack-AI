@@ -1,0 +1,17 @@
+### Ingest (reads data/campaigns_raw.json)
+POST http://localhost:8000/campaigns/ingest
+
+### List - filter by channel + min score
+GET http://localhost:8000/campaigns?channel=meta&min_score=60
+
+### Only rows where LLM failed and rules were used
+GET http://localhost:8000/campaigns?enrichment_source=fallback
+
+### One campaign
+GET http://localhost:8000/campaigns/cmp_012
+
+### Portfolio insights
+GET http://localhost:8000/campaigns/insights
+
+### Re-ingest (should say unchanged: 13)
+POST http://localhost:8000/campaigns/ingest
