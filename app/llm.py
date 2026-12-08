@@ -65,7 +65,8 @@ class OpenAIClient:
 
         self.model = s.llm_model or "gpt-4o-mini"
         self.temperature = s.llm_temperature
-        self.client = OpenAI(api_key=s.openai_api_key, timeout=s.llm_timeout, max_retries=2)
+        self.client = OpenAI(api_key=s.openai_api_key, base_url=s.openai_base_url or None,
+                             timeout=s.llm_timeout, max_retries=2)
 
     def call_tool(self, system, user, tool_name, tool_description, schema):
         kwargs = dict(

@@ -20,6 +20,7 @@ class Settings:
     llm_model: str
     anthropic_api_key: str
     openai_api_key: str
+    openai_base_url: str
     llm_temperature: float | None
     llm_max_retries: int
     llm_timeout: float
@@ -36,6 +37,8 @@ def get_settings() -> Settings:
         llm_model=os.getenv("LLM_MODEL", "").strip(),
         anthropic_api_key=os.getenv("ANTHROPIC_API_KEY", "").strip(),
         openai_api_key=os.getenv("OPENAI_API_KEY", "").strip(),
+        # Any OpenAI-compatible endpoint: xAI Grok, Groq, OpenRouter, Ollama... Empty = api.openai.com
+        openai_base_url=os.getenv("OPENAI_BASE_URL", "").strip(),
         llm_temperature=_opt_float(os.getenv("LLM_TEMPERATURE", "0")),
         llm_max_retries=int(os.getenv("LLM_MAX_RETRIES", "2")),
         llm_timeout=float(os.getenv("LLM_TIMEOUT_SECONDS", "30")),
